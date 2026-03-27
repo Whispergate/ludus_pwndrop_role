@@ -1,0 +1,22 @@
+galaxy_info:
+  role_name: ludus_pwndrop_role
+  author: Whispergate
+  description: Installs and configures pwndrop (self-deployable file hosting for red teams) on a Ludus range VM
+  license: BSD 2-Clause
+  min_ansible_version: "2.9"
+  platforms:
+    - name: Debian
+      versions:
+        - bullseye
+        - bookworm
+    - name: Ubuntu
+      versions:
+        - focal
+        - jammy
+  galaxy_tags:
+    - redteam
+    - pwndrop
+    - filehosting
+    - ludus
+
+dependencies: []

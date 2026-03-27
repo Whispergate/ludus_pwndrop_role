@@ -1,0 +1,16 @@
+[pwndrop]
+listen_ip = {{ pwndrop_listen_ip }}
+http_port = {{ pwndrop_http_port }}
+https_port = {{ pwndrop_https_port }}
+data_dir = {{ pwndrop_data_dir }}
+admin_dir = {{ pwndrop_admin_dir }}
+secret_path = {{ pwndrop_secret_path }}
+
+{% if pwndrop_admin_username != "" and pwndrop_admin_password != "" %}
+[setup]
+username = {{ pwndrop_admin_username }}
+password = {{ pwndrop_admin_password }}
+{% if pwndrop_redirect_url != "" %}
+redirect_url = {{ pwndrop_redirect_url }}
+{% endif %}
+{% endif %}

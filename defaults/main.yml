@@ -1,0 +1,42 @@
+---
+# pwndrop version to install
+pwndrop_version: "1.0.1"
+
+# Installation directory
+pwndrop_install_dir: /opt/pwndrop
+
+# Data and admin directories (relative to install dir, or absolute)
+pwndrop_data_dir: "{{ pwndrop_install_dir }}/data"
+pwndrop_admin_dir: "{{ pwndrop_install_dir }}/admin"
+
+# Network settings
+# listen_ip is the external IP used for DNS nameserver functionality.
+# Defaults to the primary interface IP discovered by Ansible.
+pwndrop_listen_ip: "{{ ansible_default_ipv4.address }}"
+pwndrop_http_port: 80
+pwndrop_https_port: 443
+
+# Secret path for the admin panel (e.g. http://<host>/pwndrop)
+pwndrop_secret_path: "/pwndrop"
+
+# Pre-seed admin credentials (leave empty to configure via UI on first launch)
+pwndrop_admin_username: ""
+pwndrop_admin_password: ""
+
+# Redirect URL shown to unauthenticated visitors
+pwndrop_redirect_url: ""
+
+# Disable Let's Encrypt automatic certificate management (recommended for internal/lab use)
+pwndrop_no_autocert: true
+
+# Disable the built-in DNS nameserver
+pwndrop_no_dns: true
+
+# Run as this system user
+pwndrop_user: pwndrop
+pwndrop_group: pwndrop
+
+# Architecture map — extend if needed
+pwndrop_arch_map:
+  x86_64: amd64
+  aarch64: arm64

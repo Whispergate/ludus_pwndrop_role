@@ -1,0 +1,6 @@
+---
+- name: Restart pwndrop
+  ansible.builtin.systemd:
+    name: pwndrop
+    state: restarted
+    daemon_reload: true

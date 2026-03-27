@@ -1,0 +1,24 @@
+[Unit]
+Description=pwndrop - self-deployable file hosting for red teams
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{ pwndrop_user }}
+Group={{ pwndrop_group }}
+WorkingDirectory={{ pwndrop_install_dir }}
+ExecStart={{ pwndrop_install_dir }}/pwndrop{% if pwndrop_no_autocert %} -no-autocert{% endif %}{% if pwndrop_no_dns %} -no-dns{% endif %}
+
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Bind to privileged ports if needed
+{% if pwndrop_http_port < 1024 or pwndrop_https_port < 1024 %}
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+{% endif %}
+
+[Install]
+WantedBy=multi-user.target
