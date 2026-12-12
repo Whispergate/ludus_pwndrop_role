@@ -60,6 +60,7 @@
     owner: "{{ pwndrop_user }}"
     group: "{{ pwndrop_group }}"
     mode: "0750"
+    extra_opts: "--strip-components=1"
   when: >
     not _pwndrop_binary.stat.exists or
     (pwndrop_version not in (_pwndrop_installed_version.stdout | default('')))
