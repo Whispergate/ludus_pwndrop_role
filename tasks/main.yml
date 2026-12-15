@@ -5,7 +5,7 @@
 
 - name: Set pwndrop download URL
   ansible.builtin.set_fact:
-    _pwndrop_url: "https://github.com/kgretzky/pwndrop/releases/download/v{{ pwndrop_version }}/pwndrop-linux-{{ _pwndrop_arch }}.tar.gz"
+    _pwndrop_url: "https://github.com/kgretzky/pwndrop/releases/download/{{ pwndrop_version }}/pwndrop-linux-{{ _pwndrop_arch }}.tar.gz"
 
 - name: Ensure pwndrop system group exists
   ansible.builtin.group:
@@ -60,6 +60,7 @@
     owner: "{{ pwndrop_user }}"
     group: "{{ pwndrop_group }}"
     mode: "0750"
+    extra_opts: "--strip-components=1"
   when: >
     not _pwndrop_binary.stat.exists or
     (pwndrop_version not in (_pwndrop_installed_version.stdout | default('')))
